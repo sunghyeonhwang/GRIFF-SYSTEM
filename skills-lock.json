@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "skills": {
+    "building-team-culture": {
+      "source": "refoundai/lenny-skills",
+      "sourceType": "github",
+      "computedHash": "83b7c3434a62cbf447f6847fc3d03f11eff5fce7a2fa2194c05aa4c3e91cfc73"
+    },
+    "internal-comms": {
+      "source": "404kidwiz/claude-supercode-skills",
+      "sourceType": "github",
+      "computedHash": "6c6b07cdb0321d968acfa4b405cdfd7535a33c17c79b8c75cbd246b06892f8dc"
+    },
+    "organizational-design": {
+      "source": "refoundai/lenny-skills",
+      "sourceType": "github",
+      "computedHash": "c8f7404e7b66be02c1551c2107c958251d2554b18e5ea41938d7b27581f4d14c"
+    },
+    "process-mapping": {
+      "source": "aj-geddes/useful-ai-prompts",
+      "sourceType": "github",
+      "computedHash": "dd095cdf7d1f9d499c4ccbb63c65fe90d7c28eb431ea2d7f351d095522580022"
+    },
+    "runbook-creation": {
+      "source": "aj-geddes/useful-ai-prompts",
+      "sourceType": "github",
+      "computedHash": "4a8c3cca4c59896ca81bd22a5eb53e7cae5d40ed69fcd200d542714e17d9e5bd"
+    },
+    "systems-thinking": {
+      "source": "refoundai/lenny-skills",
+      "sourceType": "github",
+      "computedHash": "52e35d31292c3954e15bcc306e9162f5b552d7ec84be4c20f73569b0e99d8b0d"
+    },
+    "team-composition-analysis": {
+      "source": "wshobson/agents",
+      "sourceType": "github",
+      "computedHash": "54aa90e61d7e0d80093d34d794c6e2708081714b7881ab2c5ac10dfef436c564"
+    },
+    "team-rituals": {
+      "source": "refoundai/lenny-skills",
+      "sourceType": "github",
+      "computedHash": "4c6b403bd5d95c6a0cde13f49963a372ba83eceb73ce258dd207523f11412f4d"
+    }
+  }
+}

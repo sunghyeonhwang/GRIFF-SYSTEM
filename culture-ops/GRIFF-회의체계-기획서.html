@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRIFF 회의 체계 기획서</title>
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --surface: #141414;
+            --surface-hover: #1a1a1a;
+            --border: #262626;
+            --text: #e5e5e5;
+            --text-muted: #737373;
+            --accent: #3b82f6;
+            --accent-dim: #1e3a5f;
+            --green: #22c55e;
+            --yellow: #eab308;
+            --red: #ef4444;
+            --orange: #f97316;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 80px 40px;
+            background: linear-gradient(180deg, #111 0%, var(--bg) 100%);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        .header .subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--accent-dim);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 16px;
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 64px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            letter-spacing: -0.01em;
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 32px 0 12px;
+            color: var(--text);
+        }
+
+        h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin: 24px 0 8px;
+            color: var(--accent);
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: var(--text-muted);
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0 24px;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background: var(--surface);
+            color: var(--text-muted);
+            font-weight: 500;
+            text-align: left;
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        tr:hover td {
+            background: var(--surface-hover);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 16px 0;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .card-sm {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .card-sm .label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 4px;
+        }
+
+        .card-sm .value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        /* Code blocks */
+        .code-block {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px 24px;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 0.85rem;
+            line-height: 1.8;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            color: var(--text-muted);
+            margin: 16px 0;
+        }
+
+        /* Rhythm diagram */
+        .rhythm {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            margin: 24px 0;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 0.85rem;
+            line-height: 2;
+            white-space: pre-wrap;
+            text-align: center;
+        }
+
+        /* Highlight */
+        .highlight {
+            background: var(--accent-dim);
+            border-left: 3px solid var(--accent);
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 16px 0;
+        }
+
+        .highlight p {
+            color: var(--text);
+            margin: 0;
+        }
+
+        /* Status dots */
+        .status-green { color: var(--green); }
+        .status-yellow { color: var(--yellow); }
+        .status-red { color: var(--red); }
+
+        /* Level badges */
+        .level {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .level-1 { background: #052e16; color: var(--green); }
+        .level-2 { background: #422006; color: var(--orange); }
+        .level-3 { background: #450a0a; color: var(--red); }
+
+        /* Checklist */
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 8px 0;
+            padding-left: 28px;
+            position: relative;
+            color: var(--text-muted);
+        }
+
+        .checklist li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 12px;
+            width: 16px;
+            height: 16px;
+            border: 1.5px solid var(--border);
+            border-radius: 4px;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 32px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 32px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -28px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 2px solid var(--bg);
+        }
+
+        .timeline-item .week {
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .timeline-item h4 {
+            color: var(--text);
+            margin: 4px 0 8px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            margin-top: 80px;
+        }
+
+        /* Metrics */
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .metric {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .metric .number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .metric .desc {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* Star marker */
+        .star {
+            color: var(--yellow);
+            font-weight: bold;
+        }
+
+        @media (max-width: 640px) {
+            .container { padding: 32px 20px; }
+            .header { padding: 48px 20px; }
+            .header h1 { font-size: 1.8rem; }
+            .card-grid { grid-template-columns: 1fr; }
+            .metric-grid { grid-template-columns: 1fr 1fr; }
+            table { font-size: 0.8rem; }
+            th, td { padding: 8px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>GRIFF ���의 체계 기획서</h1>
+    <p class="subtitle">종합 크리에이티브 에이전시 | 팀 커뮤��케이션 구조 설계</p>
+    <span class="badge">2026-03-26 확정</span>
+</div>
+
+<div class="container">
+
+    <!-- 1. 배경 -->
+    <section>
+        <h2>1. 배경 및 목적</h2>
+
+        <h3>현재 문제</h3>
+        <table>
+            <thead>
+                <tr><th>문제</th><th>증상</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>진행상황 공유 부재</td><td>누가 어디까지 했는지 서로 모름</td></tr>
+                <tr><td>피드백/리뷰 없이 진행</td><td>방향 틀어져도 중간 점검이 없음</td></tr>
+                <tr><td>회의 구조 부재</td><td>주간회의는 있으나 비효율적</td></tr>
+                <tr><td>회의록 부담 편중</td><td>1명이 전담, 나머지는 참여만</td></tr>
+                <tr><td>의사결정 병목</td><td>모든 결정이 대표에게 집중</td></tr>
+                <tr><td><strong>"오늘 뭘 해야 하는지 모름"</strong></td><td>태스크 분해/배분 구조가 없음 (근본 원인)</td></tr>
+            </tbody>
+        </table>
+
+        <h3>기대 ��과</h3>
+        <div class="card-grid">
+            <div class="card-sm">
+                <div class="label">태스크 명확성</div>
+                <div class="value">매일 "오늘 할 것" 인지</div>
+            </div>
+            <div class="card-sm">
+                <div class="label">프로젝트 가시성</div>
+                <div class="value">비동기 상태 ��유</div>
+            </div>
+            <div class="card-sm">
+                <div class="label">의사결정 분산</div>
+                <div class="value">대표 병��� 해소</div>
+            </div>
+            <div class="card-sm">
+                <div class="label">부담 균등</div>
+                <div class="value">역할 로테이션</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. 주간 리듬 -->
+    <section>
+        <h2>2. 주간 리듬</h2>
+
+        <div class="rhythm">월  ────  화  ────  수  ────  목  ────  금
+│                                          │
+▼ <strong>위클리 싱크 75분</strong>                        ▼ <strong>비동기 회고</strong> (Slack)
+  [1] 지난주 회고 15분                       - 완료/미완료
+  [2] 이번주 태스크 배분 20분 <span class="star">★</span>             - 다음주 넘길 것
+  [3] 핵심 결정 사항 15분                    - 안건 등록
+  [4] 크리에이티브 공유 15분
+  [5] 액션아이템 정리 10분
+
+<strong>◆ 매일</strong>: 데일리 보드 (비동기 Slack, 10:00까지)
+<strong>◆ 수시</strong>: 크리에이티브 리뷰 (비동기 Slack)</div>
+
+        <table>
+            <thead>
+                <tr><th>리추얼</th><th>유형</th><th>빈도</th><th>소요</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>위클리 싱크</strong></td><td>동기 (대면)</td><td>주 1회 (월)</td><td>75분</td></tr>
+                <tr><td><strong>데일리 보드</strong></td><td>비동기 (Slack)</td><td>매일</td><td>5분</td></tr>
+                <tr><td><strong>금요일 회고</strong></td><td>비동기 (Slack)</td><td>주 1회 (금)</td><td>5분</td></tr>
+                <tr><td><strong>크리에이티브 리뷰</strong></td><td>비동기 (Slack)</td><td>수시</td><td>건당 10분</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- 3. 데일리 보드 -->
+    <section>
+        <h2>3. 데일��� 보드 (Daily Board)</h2>
+
+        <div class="card-grid">
+            <div class="card-sm">
+                <div class="label">방식</div>
+                <div class="value">비동기 Slack</div>
+            </div>
+            <div class="card-sm">
+                <div class="label">채널</div>
+                <div class="value">#데일리보드</div>
+            </div>
+            <div class="card-sm">
+                <div class="label">마감</div>
+                <div class="value">매일 10:00</div>
+            </div>
+            <div class="card-sm">
+                <div class="label">소요</div>
+                <div class="value">5분</div>
+            </div>
+        </div>
+
+        <h3>작성 양식</h3>
+        <div class="code-block">[데일리 보드] 2026-03-26 (목) - 홍길동
+
+작업중: 프로젝트A / 시안 2차 수��� / 60%
+오늘 할 것: 시안 2차 수정 완료, 클라이언트 전달
+막힌 것: 없음
+공유: 프로젝트B 촬영일 금요일로 변경</div>
+
+        <h3>역할별 작성 가이드</h3>
+        <table>
+            <thead>
+                <tr><th>역할</th><th>작성 포��트</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>디자이너 (3명)</td><td>작업 중인 시안/단계, Figma 링크 첨부</td></tr>
+                <tr><td>영상PD</td><td>촬영/편집/검수 단계, 예상 완료일</td></tr>
+                <tr><td>실���</td><td>프로젝트 전체 일정, 리스크</td></tr>
+                <tr><td>AE</td><td>클라이언트 커뮤니케이션 상태, 피드백 수신 여부</td></tr>
+                <tr><td>대표</td><td>의사결정 필요 사항, 외부 미팅 결과</td></tr>
+            </tbody>
+        </table>
+
+        <h3>운영 규칙</h3>
+        <ul class="checklist">
+            <li>3줄 이하로 작성 (장문 금지, 상세 내용은 스레드에)</li>
+            <li>프로젝트명 필수 태그 (검색 가능하도록 통���)</li>
+            <li>"막힌 것"이 있으면 해결해줄 사람 @멘션</li>
+            <li>읽었으면 눈(👀) 이모지 리액션</li>
+            <li>대표는 "막힌 것"만 확인 (전체 읽을 필�� 없음)</li>
+        </ul>
+
+        <div class="highlight">
+            <p><strong>핵심:</strong> "오늘 할 것"은 월���일 위클리 싱크의 <strong>주간 태스크 배분</strong>에서 나옵니다. 배분 없이 데일리 보드만 운영하면 "오늘 뭐 하지?" 문제가 반복됩니다.</p>
+        </div>
+    </section>
+
+    <!-- 4. 위클리 싱크 -->
+    <section>
+        <h2>4. 위클리 싱크 (Weekly Sync)</h2>
+
+        <div class="card-grid">
+            <div class="card-sm">
+                <div class="label">시간</div>
+                <div class="value">월요일 10:00</div>
+            </div>
+            <div class="card-sm">
+                <div class="label">소요</div>
+                <div class="value">75분</div>
+            </div>
+            <div class="card-sm">
+                <div class="label">장소</div>
+                <div class="value">오프라인 전원</div>
+            </div>
+            <div class="card-sm">
+                <div class="label">진행</div>
+                <div class="value">주간 로테���션</div>
+            </div>
+        </div>
+
+        <h3>아젠다</h3>
+
+        <h4>[1] 지난주 회고 — 15분</h4>
+        <p>프로젝트별 신호등 상태 보고. <span class="status-green">🟢 정상</span>은 스킵, <span class="status-yellow">🟡 주의</span>는 간단 공유, <span class="status-red">🔴 위험</span>만 상세 논의. 금요일 비동기 회고 기반으로 실장이 사전 정리.</p>
+
+        <h4>[2] 이번주 태스크 배분 — 20분 <span class="star">★ 핵심</span></h4>
+        <p><strong>"오늘 뭐 하지?" 문제를 해결하는 핵심 파트.</strong> 프로젝트별로 "이번주 누가 뭘 한다"를 확정합니다.</p>
+
+        <table>
+            <thead>
+                <tr><th>프로젝트</th><th>담당자</th><th>이번주 할 것</th><th>우선순위</th><th>마감</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>A브랜드 리뉴얼</td><td>디자이너A</td><td>시안 2차 수정</td><td><strong>1순위</strong></td><td>수</td></tr>
+                <tr><td>A브랜드 리뉴얼</td><td>영상PD</td><td>촬영본 1차 편집</td><td><strong>1순위</strong></td><td>목</td></tr>
+                <tr><td>B사 로고</td><td>디자이��B</td><td>로고 초안 3개</td><td>2순위</td><td>금</td></tr>
+                <tr><td>C캠페인</td><td>AE</td><td>브리프 정리+공유</td><td><strong>1순위</strong></td><td>화</td></tr>
+            </tbody>
+        </table>
+
+        <p><strong>배분 규칙:</strong> 우선순위 1/2순위 명시, 같은 사람에게 1순위 2개 이상 금지, 리소스 충돌 시 현장 조정, 실장이 초안 사전 준비.</p>
+
+        <h4>[3] 핵심 결정 사항 — 15분</h4>
+        <p>Slack <code>#위클리싱크-안건</code>에 금요일까지 사전 등록한 안건만 논의. <strong>"추천안 없는 안건은 올리지 않는다."</strong></p>
+
+        <div class="code-block">안건: 클라이언트 A사 추가 시안 요청 수용 여부
+배경: 계약 범위 밖이나 관계 유지 차원 고려 필요
+선택지: A) 무상 제공 / B) 추가 견적
+추천: B안 - 추가 견적 발행 (선례 방지)
+결정권자: L3 (대표)</div>
+
+        <h4>[4] 크리에��티�� 공유 — 15분</h4>
+        <p>작업물 1-2개 공유. 피드백 형식: <strong>"좋은 점 1개 + 개선 제안 1개"</strong></p>
+
+        <h4>[5] 액션아이템 정리 — 10분</h4>
+        <p>누가 / 뭘 / 언제까지 명시. 다음주 진행자·기록자·타임키퍼 확인.</p>
+
+        <h3>역할 로테이션 (7주 사이클)</h3>
+        <table>
+            <thead>
+                <tr><th>주차</th><th>진행자</th><th>기록자</th><th>���임키퍼</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>1주차</td><td>대표</td><td>디자이너A</td><td>AE</td></tr>
+                <tr><td>2주차</td><td>실장</td><td>영상PD</td><td>디자이너B</td></tr>
+                <tr><td>3주차</td><td>AE</td><td>디자이너C</td><td>대표</td></tr>
+                <tr><td>4주차</td><td>디자이너A</td><td>실장</td><td>디자이너C</td></tr>
+                <tr><td>5주차</td><td>영상PD</td><td>AE</td><td>디자이너A</td></tr>
+                <tr><td>6주차</td><td>디자이너B</td><td>대표</td><td>실장</td></tr>
+                <tr><td>7주차</td><td>디자이너C</td><td>디자이너B</td><td>영상PD</td></tr>
+            </tbody>
+        </table>
+        <p>7주 사이클 후 반복. 모든 사람이 모든 역할을 경험합니���.</p>
+
+        <h3>역할별 책임</h3>
+        <div class="card">
+            <h4 style="margin-top: 0;">진행자</h4>
+            <p>회의 시작/종료 선언. 아젠다 순서대로 진행. 논의 길어지면 "주차장"으로 이동 선언. 결정 확인: "이것으로 결정된 것 맞나요?"</p>
+
+            <h4>기록��</h4>
+            <p>Google Docs 템플릿에 실시간 기록. <strong>결정사항 + 태스크 배분표 + 액션아이템만</strong> (발언 전문 금지). 회의 후 30분 이내 Slack 공유.</p>
+
+            <h4>타임키퍼</h4>
+            <p>각 섹션 시간 안내 (5분 전, 1분 전). 시간 초과 시 진행자에게 알림.</p>
+        </div>
+    </section>
+
+    <!-- 5. 금요일 회고 -->
+    <section>
+        <h2>5. 금요일 비동기 회고 (Friday Recap)</h2>
+
+        <div class="card-grid">
+            <div class="card-sm">
+                <div class="label">방식</div>
+                <div class="value">비동기 Slack</div>
+            </div>
+            <div class="card-sm">
+                <div class="label">채���</div>
+                <div class="value">#위클리회고</div>
+            </div>
+            <div class="card-sm">
+                <div class="label">마���</div>
+                <div class="value">금요일 17:00</div>
+            </div>
+            <div class="card-sm">
+                <div class="label">소요</div>
+                <div class="value">5분</div>
+            </div>
+        </div>
+
+        <h3>작성 양식</h3>
+        <div class="code-block">[위클리 회고] 2026-03-27 (금) - 홍길동
+
+완료: 프로젝트A 시안 2차 수정 완료, 클라이언트 전달
+미완료: 프로젝트B 로고 초안 (사유: 클라이언트 방향 변경으로 재작업)
+다음주 넘김: 프로젝트B 로고 초안 3개
+한마디: A사 피드백이 좋았어요, 다음에도 같은 톤 유지하면 좋겠습니다</div>
+
+        <p>"한마디"는 선택사항. 실장이 취합하여 월요일 위클리 싱크 회고 파트 준비.</p>
+    </section>
+
+    <!-- 6. 의사결정 -->
+    <section>
+        <h2>6. 의사결정 프레임워크</h2>
+
+        <table>
+            <thead>
+                <tr><th>등급</th><th>이름</th><th>결정권자</th><th>예시</th><th>보고</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="level level-1">L1</span></td>
+                    <td>실무 결정</td>
+                    <td>담당자 본인</td>
+                    <td>디자인 디테일, 편집 방식</td>
+                    <td>불필요</td>
+                </tr>
+                <tr>
+                    <td><span class="level level-2">L2</span></td>
+                    <td>프로젝트 결정</td>
+                    <td>실장 / 프로젝트 리드</td>
+                    <td>일정 변경, 시안 방향</td>
+                    <td>데일리보드 공유</td>
+                </tr>
+                <tr>
+                    <td><span class="level level-3">L3</span></td>
+                    <td>사업 결정</td>
+                    <td>대표</td>
+                    <td>신규 계약, 가격, 인력</td>
+                    <td>위클리싱크 안건</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>운영 규칙</h3>
+        <div class="card">
+            <p><strong>L1:</strong> 보고 불필요. 데일리 보드에 결과만 공유.</p>
+            <p><strong>L2:</strong> 실장/리드가 결정 후 공유. 대표가 24시간 내 이의 없으면 <strong>묵시적 승인</strong>.</p>
+            <p><strong>L3:</strong> 대표가 직접 결정. 위클리 싱크 안건 또는 긴급시 별도 논의.</p>
+            <p style="margin-bottom: 0;"><strong>핵심:</strong> "추천안 없는 안건은 올리지 않는다."</p>
+        </div>
+    </section>
+
+    <!-- 7. 크리에이티브 리뷰 -->
+    <section>
+        <h2>7. 크리���이티브 리뷰</h2>
+
+        <div class="card-grid">
+            <div class="card-sm">
+                <div class="label">채널</div>
+                <div class="value">#크리에이티브-리뷰</div>
+            </div>
+            <div class="card-sm">
+                <div class="label">피드백 기한</div>
+                <div class="value">24시간 이내</div>
+            </div>
+        </div>
+
+        <h3>리뷰 요청 형���</h3>
+        <div class="code-block">[리�� 요청] 프로젝트A - 시안 2차
+링크: (Figma 링크)
+리뷰어: @디자이너B @실장
+요청: 색감 방향이 브리프와 맞는지 확인
+기한: 내일(3/27) 오전까지</div>
+
+        <p>피드백 형식: <strong>"관찰 + 제안"</strong> ("이 부분이 {관찰}인데, {제안}하면 어떨까요?")</p>
+    </section>
+
+    <!-- 8. Slack 채널 -->
+    <section>
+        <h2>8. Slack 채널 구조</h2>
+
+        <table>
+            <thead>
+                <tr><th>채널</th><th>용도</th><th>알림</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>#데일리���드</code></td><td>매일 상태 공유</td><td>전원 ON</td></tr>
+                <tr><td><code>#위클리싱크-안건</code></td><td>주간회의 안건 사전 등록</td><td>전원 ON</td></tr>
+                <tr><td><code>#위클리싱크</code></td><td>회의록 공유</td><td>전원 ON</td></tr>
+                <tr><td><code>#위클리회고</code></td><td>금요일 비동기 회고</td><td>전원 ON</td></tr>
+                <tr><td><code>#크리에이티브-리뷰</code></td><td>작업물 피드백</td><td>멘션만</td></tr>
+                <tr><td><code>#프로젝트-{이름}</code></td><td>프로젝트별 논의</td><td>해당자만</td></tr>
+            </tbody>
+        </table>
+
+        <div class="highlight">
+            <p><strong>카카오톡 규칙:</strong> 긴급 연락만 사용 (클라이언트 급변, 긴급 출동 등). 모든 업무 논의는 Slack으로 이관.</p>
+        </div>
+    </section>
+
+    <!-- 9. 회의록 템플릿 -->
+    <section>
+        <h2>9. 회의록 템플릿</h2>
+
+        <div class="code-block">위클리 싱크 회의록
+━━━━━━━━━━━━━━━━━━━━━━━━
+날짜: 2026-03-30 (월)
+참석: 전원 / 불참: -
+진행자: OOO | 기록자: OOO | 타임키퍼: OOO
+
+━━━ 프로젝트 현황 ━━━
+| 프로젝트    | 상태 | 비고                |
+|------------|------|---------------------|
+| 프로젝트A   | 🟢   | -                   |
+| 프로젝트B   | 🟡   | 클라이언트 피드백 대기 |
+
+━━━ 이번주 태스크 배분 ━━━
+| 프로젝트 | 담당자 | 할 것 | 우선순위 | 마감 |
+|----------|--------|------|---------|------|
+|          |        |      |         |      |
+
+━━━ 결정 사항 ━━━
+1. [안건]: [결정 내용] (결정권자: OOO)
+
+━━━ 액션 아��템 ━━━
+| 담당 | 할 것 | 기한 |
+|------|------|------|
+|      |      |      |
+
+━━━ 주차장 (다음에 논의) ━━━
+- (미처리 안건)
+
+━━━ 다음주 역할 ━━━
+진행자: OOO | 기록자: OOO | 타임키퍼: OOO</div>
+    </section>
+
+    <!-- 10. 도입 일정 -->
+    <section>
+        <h2>10. 도입 일정 (4주 롤아웃)</h2>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="week">1주차</div>
+                <h4>데일리 보드 시작</h4>
+                <ul class="checklist">
+                    <li>Slack 채널 구조 정리 (6개 채널 생성)</li>
+                    <li>#데일리보드 워크플로우 설정 (09:50 리마인더)</li>
+                    <li>팀 전원에게 양식 공유</li>
+                    <li><strong>대표가 첫 3일 먼저 작성하여 시범</strong></li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="week">2주차</div>
+                <h4>위클리 싱크 리뉴얼</h4>
+                <ul class="checklist">
+                    <li>새 아젠다(75분)로 첫 위클리 싱크 진행</li>
+                    <li>대표가 첫 진행자 역할 (시범)</li>
+                    <li>Google Docs 회의록 템플릿 셋업</li>
+                    <li>로테이션 표 확정 및 공유</li>
+                    <li>금요일 비동기 회고 시작</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="week">3주차</div>
+                <h4>의사결정 + 리뷰</h4>
+                <ul class="checklist">
+                    <li>L1/L2/L3 의사결정 프레임워크 팀 공유</li>
+                    <li>실장에게 L2 결정권 공식 위임</li>
+                    <li>#크리에이티브-리뷰 채널 오픈</li>
+                    <li>리뷰 요청/피드백 형식 공유</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="week">4주차</div>
+                <h4>회고 및 조정</h4>
+                <ul class="checklist">
+                    <li>데일리 보드 작성률 점검</li>
+                    <li>위클리 싱크 시간 배분 적절한가?</li>
+                    <li>"오늘 할 일"을 매일 알고 시작하는가?</li>
+                    <li>의사결정 속도 개선 체감되는가?</li>
+                    <li>피드백 반영하여 양식/시간 조정</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. 측정 지표 -->
+    <section>
+        <h2>11. 측정 지표</h2>
+
+        <div class="metric-grid">
+            <div class="metric">
+                <div class="number">80%+</div>
+                <div class="desc">데일리 보드 작성률</div>
+            </div>
+            <div class="metric">
+                <div class="number">75분</div>
+                <div class="desc">위클리 싱크 시간</div>
+            </div>
+            <div class="metric">
+                <div class="number">30분</div>
+                <div class="desc">회의록 공유 시간</div>
+            </div>
+            <div class="metric">
+                <div class="number">24h</div>
+                <div class="desc">"막힌 것" 해결</div>
+            </div>
+            <div class="metric">
+                <div class="number">20%↓</div>
+                <div class="desc">L2→대표 에스컬레이���</div>
+            </div>
+            <div class="metric">
+                <div class="number">100%</div>
+                <div class="desc">"오늘 할 것" 인지</div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<div class="footer">
+    GRIFF Culture Operations &middot; 2026
+</div>
+
+</body>
+</html>
